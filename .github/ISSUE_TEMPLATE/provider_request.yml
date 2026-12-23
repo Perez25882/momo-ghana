@@ -1,0 +1,24 @@
+name: New provider or network
+description: Ask for (or offer to build) support for a gateway or network.
+labels: [provider]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or network
+      placeholder: "Hubtel, Flutterwave, Telecel Cash direct..."
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to its official API documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I have a test account and can check the integration against it
+        - label: I can write the adapter

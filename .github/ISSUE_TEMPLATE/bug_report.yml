@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste API keys, real phone numbers or real transaction ids. Security problems go to SECURITY.md, not here."
+  - type: dropdown
+    id: sdk
+    attributes:
+      label: SDK
+      options: [Node, Python]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: momo-ghana version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options: [MTN direct, Paystack, Not provider-specific]
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options: [Sandbox / test mode, Production]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal code to reproduce
+      render: text
+  - type: textarea
+    id: error
+    attributes:
+      label: Error output
+      description: "error.code, error.providerCode / provider_code and error.httpStatus / http_status help most. Remove secrets."
+      render: text

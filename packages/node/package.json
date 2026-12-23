@@ -1,0 +1,30 @@
+{
+  "name": "momo-ghana",
+  "version": "0.1.0",
+  "description": "One typed interface for mobile money payments in Ghana: MTN MoMo, Telecel Cash and AT Money.",
+  "keywords": ["mobile-money", "momo", "mtn", "telecel", "airteltigo", "ghana", "payments", "paystack"],
+  "license": "MIT",
+  "author": "Perez Tegbey",
+  "homepage": "https://github.com/Perez25882/momo-ghana#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Perez25882/momo-ghana.git", "directory": "packages/node" },
+  "bugs": { "url": "https://github.com/Perez25882/momo-ghana/issues" },
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/src/index.d.ts", "import": "./dist/src/index.js" }
+  },
+  "files": ["dist/src", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
